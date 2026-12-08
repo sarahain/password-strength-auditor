@@ -1,25 +1,37 @@
 # Password Strength Analyzer and Policy Auditor
 
-An undergraduate cybersecurity project that evaluates password strength, detects weak and predictable
-patterns, checks Have I Been Pwned breach records without sending the password, audits compliance with a
-configurable classroom policy, demonstrates password hashing with synthetic data, and produces a sanitized
-security report.
+We built a cybersecurity tool that evaluates password strength, detects weak and predictable patterns,
+checks Have I Been Pwned breach records without sending the password, audits compliance with a configurable
+classroom policy, demonstrates password hashing with synthetic data, and produces a sanitized security report.
+It runs as a terminal app and as a localhost website with our own web terminal.
 
 ![Web terminal](assets/web_terminal.png)
 
-## Quick start
+## Run the localhost site
 
-```bash
-git clone https://github.com/sarahain/password-strength-auditor.git
-cd password-strength-auditor
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python server.py        # open http://127.0.0.1:8000
-```
+GitHub stores the code but does not host the site. The site runs on your own computer, so you download the
+project and start it locally:
+
+1. Download the project: click the green **Code** button above, then **Download ZIP** (unzip it), or run
+   `git clone https://github.com/sarahain/password-strength-auditor.git`.
+2. Open the Terminal app and run:
+
+   ```bash
+   cd password-strength-auditor
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   python server.py
+   ```
+
+3. Open **http://127.0.0.1:8000** in your browser. Keep the Terminal window open while you use the site,
+   and press `Ctrl+C` in it to stop the server.
+
+Next time, only run `cd password-strength-auditor && source .venv/bin/activate && python server.py`.
+A downloaded ZIP unzips to `password-strength-auditor-main`, so `cd` into that folder instead.
 
 Type `help` at the `psa>` prompt or click any entry in the **Command Key** on the right. See
 [TESTING.md](TESTING.md) for every way to test the project and [DEMO_GUIDE.md](DEMO_GUIDE.md) for a
-five-minute presentation.
+five-minute presentation. For the terminal version, run `python cli.py` instead of `python server.py`.
 
 ## Team members
 
