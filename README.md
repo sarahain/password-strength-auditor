@@ -29,6 +29,8 @@ project and start it locally:
 Next time, only run `cd password-strength-auditor && source .venv/bin/activate && python server.py`.
 A downloaded ZIP unzips to `password-strength-auditor-main`, so `cd` into that folder instead.
 
+New here? Follow [START_HERE.md](START_HERE.md) (Mac and Windows steps).
+
 Type `help` at the `psa>` prompt or click any entry in the **Command Key** on the right. See
 [TESTING.md](TESTING.md) for every way to test the project and [DEMO_GUIDE.md](DEMO_GUIDE.md) for a
 five-minute presentation. For the terminal version, run `python cli.py` instead of `python server.py`.
