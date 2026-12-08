@@ -1,0 +1,20 @@
+{
+  "_note": "All passwords in this file are synthetic, generated for this project, and must never be used as real passwords.",
+  "demo_examples": [
+    {"label": "Short password", "password": "Ab1!", "description": "Only 4 characters long.", "simulated_breach": {"found": true, "count": 1200}},
+    {"label": "Sequential password", "password": "123456789", "description": "Numeric sequence and a very common password.", "simulated_breach": {"found": true, "count": 7000000}},
+    {"label": "Repeated characters", "password": "aaaaaaaaaaaa", "description": "One character repeated twelve times.", "simulated_breach": {"found": true, "count": 25000}},
+    {"label": "Dictionary password", "password": "sunshine", "description": "A single common dictionary word.", "simulated_breach": {"found": true, "count": 400000}},
+    {"label": "Predictable substitutions", "password": "P@ssw0rd2024", "description": "Leet substitutions plus a year.", "simulated_breach": {"found": true, "count": 300}},
+    {"label": "Keyboard pattern", "password": "qwerty!Asdf9", "description": "Keyboard walk with added symbols.", "simulated_breach": {"found": false}},
+    {"label": "Mixed-character password", "password": "Tr0ub4dor&3x", "description": "Mixed classes but based on a word.", "simulated_breach": {"found": false}},
+    {"label": "Long passphrase", "password": "lantern-orbit-cactus-violin-52", "description": "Five random elements joined by dashes.", "simulated_breach": {"found": false}},
+    {"label": "Strong random password", "password": "vT9#qL2!xR7$mK4@zW", "description": "18 randomly generated characters.", "simulated_breach": {"found": false}}
+  ],
+  "hash_lab": [
+    {"label": "Synthetic weak", "strength_level": "Weak", "password": "dragon2021"},
+    {"label": "Synthetic moderate", "strength_level": "Moderate", "password": "Maple!Rocket77"},
+    {"label": "Synthetic strong", "strength_level": "Strong", "password": "q8#Vt2!mZr5&Lw9x"}
+  ],
+  "synthetic_wordlist": ["password", "dragon", "dragon2020", "dragon2021", "maple", "rocket", "Maple!Rocket77", "letmein", "qwerty123"]
+}

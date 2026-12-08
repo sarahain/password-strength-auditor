@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Analyzer and Policy Auditor - Web Terminal</title>
+  <link rel="stylesheet" href="/terminal.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PSA</span>
+      <span class="brand-title">Password Strength Analyzer and Policy Auditor</span>
+    </div>
+    <div class="topbar-status"><span class="dot"></span>localhost only</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Sections</h2>
+      <button class="quick" data-command="about">Dashboard</button>
+      <button class="quick" data-command="analyze">Password Analyzer</button>
+      <button class="quick" data-command="policy">Policy Auditor</button>
+      <button class="quick" data-command="hashlab">Hash Testing Lab</button>
+      <button class="quick" data-command="report">Security Report</button>
+      <h2>Demonstration</h2>
+      <button class="quick" data-command="demo">List examples</button>
+      <button class="quick" data-command="demo 4 --simulated">Dictionary (simulated)</button>
+      <button class="quick" data-command="demo 9">Strong random</button>
+      <h2>Actions</h2>
+      <button class="quick" data-command="hashlab run">Run hash experiment</button>
+      <button class="quick" data-command="export json">Download JSON report</button>
+      <button class="quick" data-command="export txt">Download TXT report</button>
+      <button class="quick danger" data-command="clear">Clear Results</button>
+      <p class="warning">Do not enter active personal passwords into untrusted or remotely hosted applications.</p>
+    </aside>
+
+    <section class="terminal" id="terminal">
+      <div class="terminal-header">
+        <span>psa@localhost: ~</span>
+        <span class="hint">Tab: complete | Up/Down: history | Esc: cancel</span>
+      </div>
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <form class="prompt-line" id="prompt-form" autocomplete="off">
+        <label class="prompt" id="prompt" for="command-input">psa&gt;</label>
+        <input id="command-input" class="command-input" type="text" spellcheck="false" autocomplete="off"
+               autocapitalize="off" maxlength="200" aria-label="Terminal command">
+        <input id="password-input" class="command-input hidden" type="password" autocomplete="new-password"
+               maxlength="128" aria-label="Password (hidden)">
+      </form>
+    </section>
+
+    <aside class="keypanel" id="keypanel" aria-label="Command key">
+      <div class="key-head">
+        <h2>Command Key</h2>
+        <button class="key-toggle" id="key-toggle" type="button" aria-label="Hide command key">&minus;</button>
+      </div>
+      <p class="key-note">Type these at <code>psa&gt;</code> or click one to run it.</p>
+      <div class="key-group">
+        <h3>Start here</h3>
+        <button class="key" data-command="help"><code>help</code><span>All commands</span></button>
+        <button class="key" data-command="about"><code>about</code><span>What the app does</span></button>
+      </div>
+      <div class="key-group">
+        <h3>Analyze</h3>
+        <button class="key" data-command="analyze"><code>analyze</code><span>Hidden prompt, then type a password</span></button>
+        <button class="key" data-command="demo"><code>demo</code><span>List 9 synthetic examples</span></button>
+        <button class="key" data-command="demo 1"><code>demo 1</code><span>Run example 1 (try 1-9)</span></button>
+        <button class="key" data-command="demo 4 --simulated"><code>demo 4 --simulated</code><span>Offline breach demo</span></button>
+        <button class="key" data-command="results"><code>results</code><span>Show last result again</span></button>
+      </div>
+      <div class="key-group">
+        <h3>Policy</h3>
+        <button class="key" data-command="policy"><code>policy</code><span>Pass/fail table</span></button>
+        <button class="key" data-command="policy set min_length 16"><code>policy set min_length 16</code><span>Change a rule</span></button>
+        <button class="key" data-command="policy set special off"><code>policy set special off</code><span>Turn a rule off</span></button>
+        <button class="key" data-command="policy reset"><code>policy reset</code><span>Back to defaults</span></button>
+      </div>
+      <div class="key-group">
+        <h3>Hashing</h3>
+        <button class="key" data-command="hashlab"><code>hashlab</code><span>Concepts</span></button>
+        <button class="key" data-command="hashlab run"><code>hashlab run</code><span>SHA-256 vs PBKDF2 timing</span></button>
+        <button class="key" data-command="hashlab tool hashcat"><code>hashlab tool hashcat</code><span>Optional, if installed</span></button>
+      </div>
+      <div class="key-group">
+        <h3>Report</h3>
+        <button class="key" data-command="report"><code>report</code><span>Sanitized report</span></button>
+        <button class="key" data-command="export json"><code>export json</code><span>Download (or txt)</span></button>
+        <button class="key" data-command="clear"><code>clear</code><span>Erase results</span></button>
+      </div>
+      <p class="key-note">Keys: <kbd>Tab</kbd> complete, <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> history, <kbd>Esc</kbd> cancel, <kbd>Ctrl</kbd>+<kbd>L</kbd> clear screen.</p>
+    </aside>
+    <button class="key-open hidden" id="key-open" type="button">Command Key</button>
+  </main>
+  <script src="/terminal.js"></script>
+</body>
+</html>
